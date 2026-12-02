@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velora — Zewar</title>
+<meta name="description" content="Velora travel app: a UI/UX project by Zewar Haj Hassan.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--paper:#F3F1EC;--ink:#221C19;--wine:#5C2420;--sand:#D8CFC2;--pad:clamp(20px,4.5vw,64px)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Instrument Sans',system-ui,sans-serif;font-size:18px;line-height:1.6;overflow-x:clip}
+a{color:inherit;text-underline-offset:5px}
+a:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:32px var(--pad);font-size:16px}
+.top a{text-decoration:none}.top a:hover{text-decoration:underline}
+.intro{padding:clamp(40px,6vw,88px) var(--pad) clamp(40px,5vw,64px);max-width:1328px;margin:0 auto}
+.kind{font-size:16px;color:var(--wine);display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.kind::before{content:"";width:32px;height:1px;background:currentColor}
+h1{font-weight:500;font-size:clamp(56px,10vw,144px);line-height:1;letter-spacing:-.04em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid;margin-top:clamp(32px,4vw,56px)}
+.facts div{padding:16px 24px 0 0}
+.facts dt{font-size:14px;opacity:.7}
+.facts dd{font-size:18px;font-weight:500}
+.shot{padding:0 var(--pad) clamp(64px,8vw,112px)}
+.frame{position:relative;max-width:1200px;margin:0 auto}
+.tag{display:flex;align-items:center;gap:6px;font-size:13px;opacity:.7;margin-bottom:10px}
+.tag svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.2}
+.frame img{display:block;width:100%;height:auto;outline:1px solid var(--wine);background:#EFEFEF}
+.hd{position:absolute;width:9px;height:9px;background:var(--paper);border:1.5px solid var(--wine)}
+.tl{left:-5px;top:23px}.tr{right:-5px;top:23px}.bl{left:-5px;bottom:-5px}.br{right:-5px;bottom:-5px}
+.more{position:relative;text-align:center;padding:clamp(72px,9vw,136px) var(--pad) clamp(56px,7vw,96px);border-top:1px solid rgba(34,28,25,.15);background-color:#ECE8E1;background-image:radial-gradient(rgba(34,28,25,.14) 1px,transparent 1.3px);background-size:22px 22px;display:flex;flex-direction:column;align-items:center}
+.more small{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--wine);margin-bottom:28px}
+.more small::before,.more small::after{content:"";width:32px;height:1px;background:currentColor}
+.msel{position:relative;padding:8px clamp(16px,2vw,28px);outline:1px solid var(--wine)}
+.msel h2{font-weight:500;font-size:clamp(44px,8vw,120px);line-height:1.02;letter-spacing:-.04em}
+.msel .hd{position:absolute;width:9px;height:9px;background:var(--paper);border:1.5px solid var(--wine)}
+.msel .tl{left:-5px;top:-5px}.msel .tr{right:-5px;top:-5px}.msel .bl{left:-5px;bottom:-5px}.msel .br{right:-5px;bottom:-5px}
+.mbtn{display:inline-flex;align-items:center;gap:14px;margin-top:48px;padding:16px 16px 16px 30px;background:var(--wine);color:var(--paper);border-radius:999px;text-decoration:none;font-size:18px;font-weight:500;transition:background .3s,transform .3s}
+.mbtn i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--paper);color:var(--wine);font-style:normal;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.mbtn:hover{background:var(--ink);transform:translateY(-3px)}
+.mbtn:hover i{transform:rotate(-45deg)}
+.mbtn:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
+.mmail{margin-top:22px;font-size:16px;opacity:.75}
+.mmail a{text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){.mbtn,.mbtn i{transition:none}}
+@media (max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}.facts div{padding-right:0;border-bottom:1px solid rgba(34,28,25,.15);padding-bottom:12px}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Project"><a href="index.html#apps">← Back to work</a><a href="index.html">Zewar</a></nav>
+<main>
+  <header class="intro">
+    <p class="kind">Travel app · UI/UX design</p>
+    <h1>Velora</h1>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Designer</dd></div>
+      <div><dt>Timeline</dt><dd>3 weeks</dd></div>
+      <div><dt>Platform</dt><dd>iOS and Android</dd></div>
+    </dl>
+  </header>
+  <section class="shot" aria-label="Full case study">
+    <div class="frame">
+      <p class="tag"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="2" width="10" height="8" rx="1"/><path d="M1 8l3-3 3 3 2-2 2 2"/></svg>velora-case-study.jpg</p>
+      <img src="velora-full.jpg" alt="Velora travel app case study: project overview, problem, goals, findings and app screens" width="1230" height="8000" decoding="async">
+      <i class="hd tl"></i><i class="hd tr"></i><i class="hd bl"></i><i class="hd br"></i>
+    </div>
+  </section>
+</main>
+<section class="more" aria-label="End of project">
+  <small>End of case study</small>
+  <div class="msel"><h2>Want to see more?</h2><i class="hd tl"></i><i class="hd tr"></i><i class="hd bl"></i><i class="hd br"></i></div>
+  <a class="mbtn" href="index.html#apps">Back to all projects<i aria-hidden="true">→</i></a>
+  <p class="mmail">or <a href="https://wa.me/963991881700" target="_blank" rel="noopener">message me on WhatsApp ↗</a></p>
+</section>
+</body>
+</html>

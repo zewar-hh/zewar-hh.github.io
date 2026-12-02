@@ -165,7 +165,8 @@ footer .contact{justify-content:center;width:100%;margin-top:72px;padding-top:24
 .s-prev{background:var(--paper);border:1px solid var(--ink);display:flex;flex-direction:column}
 .s-prev .shot{flex:1;min-height:0;background:var(--sand);overflow:hidden}
 .shot.has-img{padding:0;display:block}.shot.has-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
-.site-row:nth-child(2) .shot,.site-row:nth-child(5) .shot{background:#C3B5A4}
+.site-row:nth-child(2) .shot,.site-row:nth-child(6) .shot{background:#C3B5A4}
+.site-row.tall .s-prev{aspect-ratio:3/2}
 .site-row:nth-child(3) .shot{background:var(--ink);color:var(--paper)}
 @media (hover:hover) and (min-width:801px){
  .s-prev{position:absolute;left:0;top:0;width:min(460px,34vw);aspect-ratio:2/1;pointer-events:none;z-index:5;translate:calc(var(--px,0px) - 50%) calc(var(--py,0px) - 50%);rotate:var(--rot,0deg);scale:.8;opacity:0;transition:opacity .25s,scale .35s cubic-bezier(.2,.7,.2,1)}
@@ -216,6 +217,94 @@ footer.canvas .contact{border-top-color:rgba(255,255,255,.14);gap:12px 40px}
 @keyframes roam{0%,100%{left:72%;top:26%}25%{left:64%;top:44%}50%{left:78%;top:58%}75%{left:30%;top:22%}}
 @media (max-width:800px){.cursor{display:none}.frame-label{top:20px}}
 @media (prefers-reduced-motion:reduce){.cursor{animation:none}}
+
+.about2{padding:clamp(80px,10vw,140px) var(--pad)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--wine);margin-bottom:20px}
+.eyebrow::before{content:"";width:32px;height:1px;background:currentColor}
+.about2 h2{font-size:clamp(44px,7.5vw,116px);letter-spacing:-.04em;line-height:1}
+.ab-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);margin-top:clamp(56px,6vw,96px);align-items:start}
+.ab-photo{margin:0}
+.ab-tag{display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:10px;opacity:.7}
+.ab-tag svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.1}
+.ab-frame{position:relative;aspect-ratio:4/5;background:var(--sand);display:flex;align-items:center;justify-content:center;outline:1px solid var(--wine);font-size:15px}
+.ab-frame .hd{background:var(--paper);border-color:var(--wine)}
+.ab-size{position:absolute;left:50%;top:calc(100% + 10px);translate:-50% 0;background:var(--wine);color:var(--paper);font-size:11px;line-height:1.6;padding:1px 6px;border-radius:3px;white-space:nowrap}
+.ab-grid{align-items:end}
+.ab-body{padding-bottom:8px}
+.ab-lead{font-size:clamp(26px,2.9vw,42px);line-height:1.38;letter-spacing:-.015em}
+.chip{display:inline-flex;align-items:center;gap:.3em;padding:.02em .4em .06em;margin:0 .05em;border:1px solid var(--wine);border-radius:.3em;color:var(--wine);line-height:1.15;white-space:nowrap;vertical-align:.04em;transition:background .25s,color .25s}
+.chip svg{width:.62em;height:.62em;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.chip:hover{background:var(--wine);color:var(--paper)}
+.ab-note{margin-top:clamp(28px,3vw,44px);padding-top:20px;border-top:1px solid;font-size:18px;max-width:40ch}
+@media (max-width:800px){
+ .ab-grid{grid-template-columns:minmax(0,1fr)}
+ .ab-photo{max-width:420px;margin-bottom:24px}
+}
+
+.about .portrait{background:none;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;margin:0;min-height:0;padding:56px 0 56px var(--pad)}
+.about .portrait .ab-frame{flex:none;aspect-ratio:4/5}
+@media (max-width:800px){.about .portrait{padding:48px var(--pad) 40px;aspect-ratio:auto}.about .portrait .ab-frame{flex:none;aspect-ratio:4/5}}
+
+.flow{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(48px,6vw,104px);align-items:start;padding:clamp(40px,5vw,72px) clamp(24px,4vw,56px) clamp(56px,6vw,96px);background-color:#ECE8E1;background-image:radial-gradient(rgba(34,28,25,.16) 1px,transparent 1.3px);background-size:22px 22px}
+.fr{position:relative;z-index:1;margin-top:var(--y);transition:opacity .8s ease-out,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*.35s)}
+.fr-name{display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:8px;opacity:.75}
+.fr-name svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.2}
+.fr-card{position:relative;background:var(--paper);border:1px solid rgba(34,28,25,.14);padding:24px 24px 28px;box-shadow:0 18px 40px -24px rgba(34,28,25,.35);transition:transform .35s cubic-bezier(.2,.7,.2,1),outline-color .2s;outline:1.5px solid transparent;outline-offset:-1px}
+.fr-card:hover{transform:translateY(-6px);outline-color:var(--wine)}
+.fr .hd{border-color:var(--wine);background:var(--paper);opacity:0;transition:opacity .2s}
+.fr-card:hover .hd{opacity:1}
+.st{display:inline-flex;align-items:center;gap:8px;font-size:13px;line-height:1;padding:6px 10px;border-radius:999px;background:var(--sand);margin-bottom:18px}
+.st.now{background:var(--wine);color:var(--paper)}
+.st.now i{width:7px;height:7px;border-radius:50%;background:var(--paper);animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(243,241,236,.8)}100%{box-shadow:0 0 0 7px rgba(243,241,236,0)}}
+.fr-card h3{font-size:clamp(24px,2.1vw,32px);line-height:1.15}
+.fr-card .meta{margin:8px 0 0;font-size:15px}
+.fr-card p+p{margin-top:14px;font-size:16px;line-height:1.55}
+.links{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.links path.ln{fill:none;stroke:var(--wine);stroke-width:2;transition:stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1)}
+.links marker path{fill:var(--wine)}
+.links circle{fill:var(--paper);stroke:var(--wine);stroke-width:2;transition:opacity .3s}
+.flow.wait .fr{opacity:0;transform:translateY(40px)}
+.flow.wait .links circle{opacity:0}
+@media (max-width:800px){
+ .flow{grid-template-columns:minmax(0,1fr);gap:64px;padding:32px 20px 48px}
+ .fr{margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){.flow.wait .fr{opacity:1;transform:none}.st.now i{animation:none}}
+
+.folders{position:relative}
+.tabs{position:relative;height:46px}
+.tab{position:absolute;left:var(--x);bottom:0;width:clamp(150px,22vw,280px);height:40px;border:0;cursor:pointer;background:var(--c);color:var(--t);font:inherit;font-size:14px;letter-spacing:.06em;text-transform:uppercase;clip-path:polygon(0 100%,10% 8%,13% 0,87% 0,90% 8%,100% 100%);filter:brightness(.88) saturate(.85);transform:translateY(4px);transition:height .3s,transform .3s,filter .3s;z-index:1}
+.tab:hover{filter:brightness(.96)}
+.tab.on{height:46px;transform:none;filter:none;z-index:3}
+.tab:focus-visible{outline:none;text-decoration:underline;text-underline-offset:4px}
+.fstack{position:relative;z-index:2;display:grid}
+.fpanel{grid-area:1/1;position:relative;background:var(--c);color:var(--t);padding:20px clamp(20px,3vw,40px) clamp(32px,4vw,56px);overflow:hidden}
+.fpanel[hidden]{display:block;visibility:hidden;opacity:0}
+.fpanel.on{animation:fin .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes fin{from{opacity:0;transform:translateY(16px)}}
+.fpanel::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.fcode{position:relative;font-size:12px;letter-spacing:.04em;opacity:.75}
+.finner{position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px;align-items:start;padding-top:24px}
+.finfo h3{font-size:clamp(44px,6vw,88px);line-height:1;letter-spacing:-.03em}
+.finfo .meta{color:inherit;opacity:.8;margin:14px 0 0}
+.fpanel.on .phones{animation:fin .6s .12s cubic-bezier(.2,.7,.2,1) backwards}
+.fpanel .phone{background:color-mix(in srgb,var(--t) 7%,var(--c));border-color:color-mix(in srgb,var(--t) 35%,transparent);color:var(--t)}
+@media (max-width:800px){
+ .finner{grid-template-columns:minmax(0,1fr)}
+ .tab{width:140px;font-size:13px}.tab:nth-child(2){left:calc(4% + 132px)}
+}
+
+.fgo{display:inline-block;margin-top:28px;padding:12px 24px;border:1px solid currentColor;border-radius:999px;text-decoration:none;font-size:16px;transition:background .2s,color .2s}
+.fgo:hover{background:var(--t);color:var(--c)}
+a.phones{text-decoration:none;color:inherit}
+.phone.has-img{overflow:hidden;padding:0;display:block;border-width:0;box-shadow:0 0 0 6px color-mix(in srgb,var(--t) 92%,transparent),0 30px 50px -20px rgba(0,0,0,.5)}
+.phone.has-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+a.phones .phone{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+a.phones:hover .phone:nth-child(1){transform:translateY(-10px) rotate(-3deg)}
+a.phones:hover .phone:nth-child(2){transform:translateY(-38px)}
+a.phones:hover .phone:nth-child(3){transform:translateY(-10px) rotate(3deg)}
+@media (prefers-reduced-motion:reduce){.fpanel.on,.fpanel.on .phones{animation:none}}
 @media (prefers-reduced-motion:reduce){.sites.wait .row-in{opacity:1;transform:none}.sites.wait .row-in::after{transform:none}.s-prev{rotate:0deg!important}}
 </style>
 </head>
@@ -239,7 +328,10 @@ footer.canvas .contact{border-top-color:rgba(255,255,255,.14);gap:12px 40px}
 
 <main>
 <section class="about" id="about">
-  <div class="portrait">Your portrait here</div>
+  <figure class="portrait">
+    <figcaption class="ab-tag"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="2" width="10" height="8" rx="1"/><path d="M1 8l3-3 3 3 2-2 2 2"/></svg>zewar.jpg</figcaption>
+    <div class="ab-frame"><span>Your portrait here</span><i class="hd tl"></i><i class="hd tr"></i><i class="hd bl"></i><i class="hd br"></i><span class="ab-size" aria-hidden="true">4 : 5</span></div>
+  </figure>
   <h2>I design screens<br>people understand.</h2>
   <div class="text">
     <p>I’m Zewar Haj Hassan, a UX/UI and WordPress designer with nearly two years of experience designing websites and app interfaces.</p>
@@ -251,20 +343,30 @@ footer.canvas .contact{border-top-color:rgba(255,255,255,.14);gap:12px 40px}
   <h2>Selected work</h2>
 
   <div class="group" id="apps">
-    <div class="group-head"><h3>Mobile apps</h3><span>01</span></div>
-    <article class="app">
-      <div class="app-info">
-        <p class="meta">Mobile app · Arabic and English · In progress</p>
-        <h3>Tasafi</h3>
+    <div class="group-head"><h3>Mobile apps</h3><span>02</span></div>
+    <div class="folders">
+      <div class="tabs" role="tablist" aria-label="Mobile apps"><button class="tab on" type="button" role="tab" id="tab-0" aria-selected="true" aria-controls="app-0" style="--c:#D8CFC2;--t:#221C19;--x:4%">Tsafi</button><button class="tab" type="button" role="tab" id="tab-1" aria-selected="false" aria-controls="app-1" style="--c:#5C2420;--t:#F3F1EC;--x:30%">Velora</button></div>
+      <div class="fstack">
+        <div class="fpanel on" role="tabpanel" id="app-0" aria-labelledby="tab-0" style="--c:#D8CFC2;--t:#221C19">
+          <p class="fcode">#D8CFC2</p>
+          <div class="finner">
+            <div class="finfo"><h3>Tsafi</h3><p class="meta">Mobile app · Arabic and English · In progress</p></div>
+            <div class="phones" aria-label="Tsafi app screens"><div class="phone">Screen here</div><div class="phone">Screen here</div><div class="phone">Screen here</div></div>
+          </div>
+        </div>
+        <div class="fpanel" role="tabpanel" id="app-1" aria-labelledby="tab-1" style="--c:#5C2420;--t:#F3F1EC" hidden>
+          <p class="fcode">#5C2420</p>
+          <div class="finner">
+            <div class="finfo"><h3>Velora</h3><p class="meta">Travel app · iOS and Android</p><a class="fgo" href="velora.html">View project →</a></div>
+            <a class="phones" href="velora.html" aria-label="Open the Velora project"><div class="phone has-img"><img src="velora-login.jpg" alt="Velora log in screen" width="375" height="812" loading="lazy" decoding="async"></div><div class="phone has-img"><img src="velora-splash.jpg" alt="Velora welcome screen" width="600" height="1299" loading="lazy" decoding="async"></div><div class="phone has-img"><img src="velora-home.jpg" alt="Velora home screen with destinations" width="393" height="852" loading="lazy" decoding="async"></div></a>
+          </div>
+        </div>
       </div>
-      <div class="phones" aria-label="Tasafi app screens">
-        <div class="phone">Screen here</div><div class="phone">Screen here</div><div class="phone">Screen here</div>
-      </div>
-    </article>
+    </div>
   </div>
 
   <div class="group" id="websites">
-    <div class="group-head"><h3>Websites</h3><span>05</span></div>
+    <div class="group-head"><h3>Websites</h3><span>06</span></div>
     <ul class="sites">
       <li class="site-row" style="--i:0">
         <a class="row-in" href="https://tsafi-sy.com/en" target="_blank" rel="noopener"><span class="s-name">Tasafi</span><span class="s-kind">Website · Designed in Figma</span><span class="s-go">tsafi-sy.com ↗</span></a>
@@ -278,11 +380,15 @@ footer.canvas .contact{border-top-color:rgba(255,255,255,.14);gap:12px 40px}
         <a class="row-in" href="https://vmcosy.co/" target="_blank" rel="noopener"><span class="s-name">VMCO Syria</span><span class="s-kind">Website · WordPress</span><span class="s-go">vmcosy.co ↗</span></a>
         <div class="s-prev" aria-hidden="true"><div class="bar-top"><span class="dots"><i></i><i></i><i></i></span><span class="arrows" aria-hidden="true">‹&nbsp;&nbsp;›</span><span class="url"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="5.5" width="7" height="5" rx="1"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>vmcosy.co</span><span class="b-end" aria-hidden="true">⋯</span></div><div class="shot has-img"><img src="vmco-syria.jpg" alt="" loading="lazy" decoding="async" width="1600" height="730"></div></div>
       </li>
-      <li class="site-row" style="--i:3">
+      <li class="site-row tall" style="--i:3">
+        <a class="row-in" href="pizza-hut.html"><span class="s-name">Pizza Hut</span><span class="s-kind">Landing page · UI/UX design</span><span class="s-go">View project →</span></a>
+        <div class="s-prev" aria-hidden="true"><div class="bar-top"><span class="dots"><i></i><i></i><i></i></span><span class="arrows" aria-hidden="true">‹&nbsp;&nbsp;›</span><span class="url"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="5.5" width="7" height="5" rx="1"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>Case study</span><span class="b-end" aria-hidden="true">⋯</span></div><div class="shot has-img"><img src="pizza-hut-cover.jpg" alt="" loading="lazy" decoding="async" width="1440" height="969"></div></div>
+      </li>
+      <li class="site-row" style="--i:4">
         <div class="row-in"><span class="s-name">Terko</span><span class="s-kind">Food catalog website</span><span class="s-go">Link coming soon</span></div>
         <div class="s-prev" aria-hidden="true"><div class="bar-top"><span class="dots"><i></i><i></i><i></i></span><span class="arrows" aria-hidden="true">‹&nbsp;&nbsp;›</span><span class="url"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="5.5" width="7" height="5" rx="1"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>Terko</span><span class="b-end" aria-hidden="true">⋯</span></div><div class="shot">Terko screenshot here</div></div>
       </li>
-      <li class="site-row" style="--i:4">
+      <li class="site-row" style="--i:5">
         <div class="row-in"><span class="s-name">Sales Syria</span><span class="s-kind">Website · Company-side screens</span><span class="s-go">Link coming soon</span></div>
         <div class="s-prev" aria-hidden="true"><div class="bar-top"><span class="dots"><i></i><i></i><i></i></span><span class="arrows" aria-hidden="true">‹&nbsp;&nbsp;›</span><span class="url"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="5.5" width="7" height="5" rx="1"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg>Sales Syria</span><span class="b-end" aria-hidden="true">⋯</span></div><div class="shot">Sales Syria screenshot here</div></div>
       </li>
@@ -300,16 +406,22 @@ footer.canvas .contact{border-top-color:rgba(255,255,255,.14);gap:12px 40px}
   </div>
 </section>
 
-<section class="exp">
+<section class="exp" id="experience">
   <h2 class="small">Experience</h2>
-  <div class="timeline">
-    <div class="ruler" aria-hidden="true"><span>2025</span><span>2026</span></div>
-    <div class="track recent"><div class="bar" style="margin-left:75%;width:20.3%">Jul 2026 – Present</div>
-      <div class="info" style="margin-left:75%"><h3>UI/UX Designer</h3><p class="meta">E-Solutions Group</p></div></div>
-    <div class="track"><div class="bar" style="margin-left:0;width:95.3%">Jan 2025 – Present</div>
-      <div class="info"><h3>UI/UX Designer</h3><p class="meta">Freelance and personal projects · Remote</p><p>Interfaces, interactive prototypes and websites for clients and personal projects.</p></div></div>
-    <div class="track"><div class="bar two" style="margin-left:8.333%;width:50%">Mar 2025 – Feb 2026</div>
-      <div class="info" style="margin-left:8.333%"><h3>UI/UX &amp; WordPress Designer</h3><p class="meta">Concept Art, Damascus office · Full-time</p><p>Designed and built websites using Figma, WordPress and Wix Studio.</p></div></div>
+  <div class="flow">
+    <svg class="links" aria-hidden="true"><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs></svg>
+    <article class="fr" style="--y:0px;--i:0">
+      <p class="fr-name"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1v10M8 1v10M1 4h10M1 8h10"/></svg>Jan 2025 – Present</p>
+      <div class="fr-card"><span class="st now"><i></i>Present</span><h3>UI/UX Designer</h3><p class="meta">Freelance and personal projects · Remote</p><p>Interfaces, interactive prototypes and websites for clients and personal projects.</p><i class="hd tl"></i><i class="hd tr"></i><i class="hd bl"></i><i class="hd br"></i></div>
+    </article>
+    <article class="fr" style="--y:104px;--i:1">
+      <p class="fr-name"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1v10M8 1v10M1 4h10M1 8h10"/></svg>Mar 2025 – Feb 2026</p>
+      <div class="fr-card"><span class="st">Ended</span><h3>UI/UX &amp; WordPress Designer</h3><p class="meta">Concept Art, Damascus office · Full-time</p><p>Designed and built websites using Figma, WordPress and Wix Studio.</p><i class="hd tl"></i><i class="hd tr"></i><i class="hd bl"></i><i class="hd br"></i></div>
+    </article>
+    <article class="fr" style="--y:36px;--i:2">
+      <p class="fr-name"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1v10M8 1v10M1 4h10M1 8h10"/></svg>Jul 2026 – Present</p>
+      <div class="fr-card"><span class="st now"><i></i>Present</span><h3>UI/UX Designer</h3><p class="meta">E-Solutions Group</p><i class="hd tl"></i><i class="hd tr"></i><i class="hd bl"></i><i class="hd br"></i></div>
+    </article>
   </div>
 </section>
 
@@ -397,6 +509,39 @@ if(list){
 <script>
 {const sel=document.querySelector('.sel'),out=sel&&sel.querySelector('.size');
 if(sel&&'ResizeObserver' in window){const ro=new ResizeObserver(()=>{out.textContent=Math.round(sel.offsetWidth)+' × '+Math.round(sel.offsetHeight)});ro.observe(sel)}}
+</script>
+<script>
+{const flow=document.querySelector('.flow');
+if(flow){
+  const svg=flow.querySelector('.links'),NSx='http://www.w3.org/2000/svg',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let shown=calm||!('IntersectionObserver' in window);
+  const draw=()=>{
+    svg.querySelectorAll('.ln,circle').forEach(n=>n.remove());
+    const frs=[...flow.querySelectorAll('.fr')];
+    const box=fr=>{const c=fr.querySelector('.fr-card');const l=fr.offsetLeft+c.offsetLeft,t=fr.offsetTop+c.offsetTop;return{left:l,top:t,right:l+c.offsetWidth,bottom:t+c.offsetHeight,width:c.offsetWidth,height:c.offsetHeight,frTop:fr.offsetTop}};
+    const cards=frs.map(box);
+    const one=getComputedStyle(flow).gridTemplateColumns.split(' ').length===1;
+    for(let i=0;i<cards.length-1;i++){
+      const a=cards[i],b=cards[i+1];let ax,ay,bx,by,d;
+      if(one){ax=a.left+a.width/2;ay=a.bottom;bx=b.left+b.width/2;by=b.frTop-6;const k=(by-ay)/2;d=`M${ax} ${ay}C${ax} ${ay+k} ${bx} ${by-k} ${bx} ${by}`}
+      else{ax=a.right;ay=a.top+a.height/2;bx=b.left-4;by=b.top+b.height/2;const k=(bx-ax)*.55;d=`M${ax} ${ay}C${ax+k} ${ay} ${bx-k} ${by} ${bx} ${by}`}
+      const p=document.createElementNS(NSx,'path');p.setAttribute('d',d);p.setAttribute('class','ln');p.setAttribute('marker-end','url(#arr)');svg.appendChild(p);
+      const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=shown?0:L;p.style.transitionDelay=(i*.35+.4)+'s';
+      const c=document.createElementNS(NSx,'circle');c.setAttribute('cx',ax);c.setAttribute('cy',ay);c.setAttribute('r',4.5);svg.appendChild(c);
+    }
+  };
+  if(!shown){flow.classList.add('wait');
+    const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();shown=true;flow.classList.remove('wait');
+      requestAnimationFrame(()=>svg.querySelectorAll('.ln').forEach(p=>p.style.strokeDashoffset=0))},{threshold:.25});
+    io.observe(flow)}
+  const ro=new ResizeObserver(()=>draw());ro.observe(flow);
+  if(document.fonts)document.fonts.ready.then(draw);
+}}
+</script>
+<script>
+{const ts=[...document.querySelectorAll('.tabs .tab')];
+const pick=t=>ts.forEach(x=>{const on=x===t,p=document.getElementById(x.getAttribute('aria-controls'));x.classList.toggle('on',on);x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;p.classList.toggle('on',on);p.hidden=!on});
+ts.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=ts[(i+(e.key==='ArrowRight'?1:ts.length-1))%ts.length];pick(n);n.focus()}})});}
 </script>
 </body>
 </html>
